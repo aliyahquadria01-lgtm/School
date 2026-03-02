@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers - Bright Future School</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+nav{
+    background:#0d6efd;
+    color:white;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* Teachers Section */
+
+.teachers{
+    padding:50px 20px;
+    background:#f4f4f4;
+}
+
+.teachers h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.teacher-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.teacher{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    text-align:center;
+    transition:0.3s;
+}
+
+.teacher:hover{
+    transform:translateY(-5px);
+}
+
+.teacher img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+.teacher h3{
+    color:#0d6efd;
+    margin-bottom:5px;
+}
+
+.teacher p{
+    color:#555;
+}
+
+/* Footer */
+
+footer{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    nav{
+        padding:15px 20px;
+    }
+
+   /* Hamburger */
+.hamburger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:25px;
+    height:3px;
+    background:white;
+    margin:4px 0;
+    display:block;
+}
+
+/* Nav links default */
+.nav-links{
+    list-style:none;
+    display:flex;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .hamburger{
+        display:flex;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:60px;
+        right:0;
+        background:#0d6efd;
+        width:100%;
+        flex-direction:column;
+
+        /* THIS IS THE IMPORTANT LINE */
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+}
+    }
+
+    .nav-links li{
+        margin:15px 0;
+    }
+
+    .cards{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Bright Future School</h1>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Menu -->
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" onclick="closeMenu()">Home</a></li>
+        <li><a href="about.html" onclick="closeMenu()">About</a></li>
+        <li><a href="courses.html" onclick="closeMenu()">Courses</a></li>
+        <li><a href="Teachers.html" onclick="closeMenu()">Teachers</a></li>
+        <li><a href="contact.html" onclick="closeMenu()">Contact</a></li>
+    </ul>
+</nav>
+
+
+
+<!-- Teachers Section -->
+
+<section class="teachers">
+
+<h1>Our Teachers</h1>
+
+<div class="teacher-container">
+
+<div class="teacher">
+<img src="image.jpg">
+<h3>Mr. John Smith</h3>
+<p>Computer Science Teacher</p>
+</div>
+
+<div class="teacher">
+<img src="img.jpg">
+<h3>Mrs. Sarah Johnson</h3>
+<p>Mathematics Teacher</p>
+</div>
+
+<div class="teacher">
+<img src="image.jpg">
+<h3>Mr. David Williams</h3>
+<p>English Teacher</p>
+</div>
+
+<div class="teacher">
+<img src="img.jpg">
+<h3>Mrs. Mary Brown</h3>
+<p>Science Teacher</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+<p>© 2026 Bright Future School. All Rights Reserved.</p>
+</footer>
+<script>
+
+/* Hamburger toggle */
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+/* Close menu when clicking link */
+function closeMenu(){
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+/* Smooth scroll */
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* Form */
+function submitForm(event){
+    event.preventDefault();
+    alert("Thank you! Your message has been sent.");
+}
+
+</script>
+
+</body>
+</html>

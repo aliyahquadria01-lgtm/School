@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Future School</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    line-height:1.6;
+}
+
+/* Navigation */
+nav{
+    background:blue;
+    color:white;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+nav h1{
+    font-size:22px;
+}
+
+/* Menu */
+.nav-links{
+    list-style:none;
+    display:flex;
+}
+
+.nav-links li{
+    margin-left:20px;
+}
+
+.nav-links li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links li a:hover{
+    color:#ffc107;
+}
+
+/* Hamburger */
+.hamburger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.hamburger span{
+    background:white;
+    height:3px;
+    width:25px;
+    margin:4px 0;
+    display:block;
+    transition:0.3s;
+}
+
+/* Hero Section */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1588072432836-e10032774350') no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero h2{
+    font-size:50px;
+    animation:fadeIn 2s ease-in-out;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:20px;
+}
+
+.hero button{
+    padding:12px 25px;
+    border:none;
+    background:blue;
+    color:black;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.hero button:hover{
+    background:white;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Sections */
+section{
+    padding:80px 50px;
+    text-align:center;
+}
+
+section h2{
+    margin-bottom:40px;
+    font-size:32px;
+    color:#0d6efd;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    width:280px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* Contact */
+.contact form{
+    max-width:500px;
+    margin:auto;
+}
+
+.contact input, .contact textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+.contact button{
+    padding:12px;
+    width:100%;
+    background:#0d6efd;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+footer{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    nav{
+        padding:15px 20px;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:60px;
+        right:0;
+        background:#0d6efd;
+        width:100%;
+        flex-direction:column;
+        align-items:center;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links li{
+        margin:15px 0;
+    }
+
+    .cards{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- Add this at the end of your <body> section -->
+<div id="chatbot">
+    <div id="chat-header" onclick="toggleChat()">Chat with us</div>
+    <div id="chat-body">
+        <div id="chat-messages"></div>
+        <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="if(event.key==='Enter'){sendMessage();}">
+    </div>
+</div>
+
+<style>
+#chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    font-family: Arial, sans-serif;
+    z-index: 1000;
+}
+
+#chat-header {
+    background: #0d6efd;
+    color: white;
+    padding: 10px;
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    text-align: center;
+}
+
+#chat-body {
+    display: none;
+    border: 1px solid #0d6efd;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: white;
+    max-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+#chat-messages {
+    padding: 10px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+#chat-messages div {
+    margin-bottom: 10px;
+}
+
+.user-msg {
+    text-align: right;
+    color: #0d6efd;
+}
+
+.bot-msg {
+    text-align: left;
+    color: #333;
+}
+
+#chat-input {
+    border: none;
+    border-top: 1px solid #0d6efd;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    outline: none;
+}
+</style>
+
+<script>
+function toggleChat() {
+    const chatBody = document.getElementById('chat-body');
+    chatBody.style.display = chatBody.style.display === 'flex' ? 'none' : 'flex';
+}
+
+function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if(msg === '') return;
+
+    const chatMessages = document.getElementById('chat-messages');
+
+    // Show user message
+    const userMsgDiv = document.createElement('div');
+    userMsgDiv.classList.add('user-msg');
+    userMsgDiv.textContent = msg;
+    chatMessages.appendChild(userMsgDiv);
+
+    input.value = '';
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // Bot reply (basic example)
+    setTimeout(() => {
+        const botMsgDiv = document.createElement('div');
+        botMsgDiv.classList.add('bot-msg');
+        botMsgDiv.textContent = "Hello! How can I help you today?";
+        chatMessages.appendChild(botMsgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 500);
+}
+</script>
+<nav>
+    <h1>Bright Future School</h1>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Menu -->
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" onclick="closeMenu()">Home</a></li>
+        <li><a href="about.html" onclick="closeMenu()">About</a></li>
+        <li><a href="courses.html" onclick="closeMenu()">Courses</a></li>
+        <li><a href="Teachers.html" onclick="closeMenu()">Teachers</a></li>
+        <li><a href="contact.html" onclick="closeMenu()">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+    <div>
+        <h2>Welcome to Bright Future School</h2>
+        <p>Empowering students to achieve excellence</p>
+        <button onclick="scrollToSection('about')">Learn More</button>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>Bright Future School is committed to providing high-quality education 
+    that nurtures creativity, leadership, and lifelong learning.</p>
+</section>
+
+</section>
+
+<footer>
+    <p>© 2026 Bright Future School | All Rights Reserved</p>
+</footer>
+
+<script>
+
+/* Hamburger toggle */
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+/* Close menu when clicking link */
+function closeMenu(){
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+/* Smooth scroll */
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* Form */
+function submitForm(event){
+    event.preventDefault();
+    alert("Thank you! Your message has been sent.");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Bright Future School</title>
+
+<style>
+
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body{
+    background:#f0f4f8;
+    color:#333;
+}
+
+/* Navigation */
+
+nav{
+    background:#0d6efd;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    font-size:22px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ffd43b;
+}
+
+/* Header */
+
+.header{
+    background:linear-gradient(rgba(13,110,253,0.9), rgba(13,110,253,0.9)),
+    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.header h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+/* Contact Section */
+
+.contact-section{
+    padding:50px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* Contact Grid */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* Contact Info Cards */
+
+.info-box{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+.info-box h3{
+    color:#0d6efd;
+    margin-bottom:10px;
+}
+
+/* Form */
+
+.form-box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.form-box h2{
+    margin-bottom:20px;
+}
+
+.form-box input,
+.form-box textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+.form-box input:focus,
+.form-box textarea:focus{
+    border-color:#0d6efd;
+    outline:none;
+}
+
+.form-box button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:6px;
+    background:#0d6efd;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.form-box button:hover{
+    background:#0b5ed7;
+}
+
+/* Map */
+
+.map{
+    margin-top:30px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.map iframe{
+    width:100%;
+    height:300px;
+    border:0;
+}
+
+/* Footer */
+
+footer{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.contact-grid{
+grid-template-columns:1fr;
+}
+
+.header h1{
+font-size:28px;
+}
+
+nav{
+flex-direction:column;
+gap:10px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+
+<nav>
+<h2>Bright Future School</h2>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="courses.html">Courses</a></li>
+<li><a href="teachers.html">Teachers</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- Header -->
+
+<div class="header">
+<h1>Contact Bright Future School</h1>
+<p>We are here to help you</p>
+</div>
+
+<!-- Contact Section -->
+
+<section class="contact-section">
+
+<div class="contact-grid">
+
+<!-- Left Info -->
+
+<div>
+
+<div class="info-box">
+<h3>📍 Address</h3>
+<p>123 School Road, Lagos, Nigeria</p>
+</div>
+
+<div class="info-box">
+<h3>📞 Phone</h3>
+<p>+234 800 000 0000</p>
+</div>
+
+<div class="info-box">
+<h3>📧 Email</h3>
+<p>info@brightfutureschool.com</p>
+</div>
+
+<div class="info-box">
+<h3>🕒 Office Hours</h3>
+<p>Monday - Friday: 8:00 AM - 4:00 PM</p>
+</div>
+
+</div>
+
+<!-- Right Form -->
+
+<div class="form-box">
+
+<h2>Send us a Message</h2>
+
+<form>
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="text" placeholder="Subject">
+
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Google Map -->
+
+<div class="map">
+
+<iframe 
+src="https://maps.google.com/maps?q=Lagos%20Nigeria&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+© 2026 Bright Future School | All Rights Reserved
+</footer>
+
+</body>
+</html>
